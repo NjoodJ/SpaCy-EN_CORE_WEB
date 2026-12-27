@@ -1,10 +1,16 @@
-# EN_CORE_WEB
+# spaCy English Pipelines — en_core_web
+
+Running spaCy's pre-trained English pipeline for tokenization, named entity recognition, part-of-speech tagging, dependency parsing, lemmatization and sentence segmentation, from a notebook or the command line.
+
+---
+
+## Overview
 
 ![image](https://github.com/NjoodJ/SpaCy-s-trained-pipelines-EN_CORE_WEB-/assets/93571826/b52e6585-5f3f-4c6b-817c-9dd7454bc4af)
 
 The en_core_web model is a pre-trained English language model provided by spaCy. It is designed to be a compact and efficient model while still delivering reasonably accurate results for common natural language processing (NLP) tasks. The model incorporates several linguistic features, including tokenization, part-of-speech tagging, dependency parsing, named entity recognition, and lemmatization. It also includes pre-trained word vectors that capture semantic relationships between words. While the en_core_web model may not offer the same level of comprehensiveness as larger models, it is suitable for a wide range of NLP applications in English and serves as a practical choice for basic linguistic analysis and entity recognition tasks.
 
-## The model is divided into types:  
+## Model sizes  
 
 |  Type             |  Size             | 
 |-------------------|-------------------|
@@ -12,7 +18,7 @@ The en_core_web model is a pre-trained English language model provided by spaCy.
 |   en_core_web_md  |   (Medium) 40 MB  |
 |  en_core_web_lg   | (Large) 560 MB    |
 
-## The code displays a task, such as:
+## Tasks
 
 |  Task                         |  Description                            | 
 |-------------------------------|-----------------------------------------|
@@ -21,7 +27,7 @@ The en_core_web model is a pre-trained English language model provided by spaCy.
 |Part-of-speech (POS) Tagging   | Assign part-of-speech tags              |
 |Dependency Parsing             | Assign dependency labels                |
 |Lemmatization                  |  Assign base forms                      |
-|Sentiment segmentation         |Divide the opinions into specific aspects|
+|Sentence segmentation          | Split text into sentences               |
 
 
 ### 1-Tokenization
@@ -45,14 +51,59 @@ The model analyzes the syntactic structure of the sentence and assigns dependenc
 The model determines the base or dictionary form (lemma) of each word, considering different grammatical variations. This process helps in reducing words to their root form, facilitating tasks like word matching and analysis.
 ![image](https://github.com/NjoodJ/SpaCy-s-trained-pipelines-EN_CORE_WEB-/assets/93571826/cc666cc4-a976-41a7-b8e0-7066e84e6404)
 
-### 6-Sentiment segmentation
-The goal of sentiment segmentation is to understand the sentiment associated with various aspects or entities mentioned in a piece of text, such as product features, service attributes, or specific topics.
+### 6-Sentence segmentation
+The text is split into sentences using the dependency parse: a new sentence starts where the parser finds a new root. `doc.sents` returns each sentence as its own span, ready for per-sentence processing such as classification or translation.
 ![image](https://github.com/NjoodJ/SpaCy-s-trained-pipelines-EN_CORE_WEB-/assets/93571826/157e58be-43c7-499d-a504-40595429e0f8)
 
-## Conclusion:
+---
+
+## Project Structure
+
+```
+SpaCy-EN_CORE_WEB/
+│
+├── spacy_pipeline.py
+├── en_core_web_sm.ipynb
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation & Running
+
+```bash
+conda create -n spacy-en python=3.11 -y
+conda activate spacy-en
+
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+
+python spacy_pipeline.py
+```
+
+---
+
+## CLI Runner
+
+```bash
+python spacy_pipeline.py
+
+python spacy_pipeline.py "Riyadh will host Expo 2030, the Saudi government announced in November 2023."
+
+python spacy_pipeline.py "..." --model en_core_web_lg
+```
+
+The script prints sentences, a token table (lemma, POS, tag, dependency, head, stopword flag) and named entities with their meaning, and saves `tokens.csv`, `entities.csv`, and displaCy visualizations `entities.html` and `dependencies.html` to `output/`.
+
+---
+
+## Conclusion
 Depending on your specific use case, you can leverage the model's pre-trained linguistic features to efficiently perform a wide range of NLP tasks, like Information Extraction, Text Classification, Chatbot Development, Text Analytics, Visualization, etc.
 
-## Reference:
+---
+
+## Reference
 1.	https://spacy.io/usage/models
 2.	https://spacy.io/models/en#en_core_web_sm
 3.	https://blog.logrocket.com/guide-natural-language-processing-python-spacy/#spacy
