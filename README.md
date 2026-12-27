@@ -57,6 +57,21 @@ The text is split into sentences using the dependency parse: a new sentence star
 
 ---
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[English text] --> T[tokenizer]
+    T --> P[tagger · POS]
+    P --> D[parser · dependencies<br/>sentence boundaries]
+    D --> L[lemmatizer]
+    L --> N[NER]
+    N --> O[(tokens.csv · entities.csv<br/>displaCy HTML)]
+    style D fill:#6a3fb5,color:#fff
+```
+
+---
+
 ## Project Structure
 
 ```
