@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # spaCy English Pipelines — en_core_web
 
 Running spaCy's pre-trained English pipeline for tokenization, named entity recognition, part-of-speech tagging, dependency parsing, lemmatization and sentence segmentation, from a notebook or the command line.
