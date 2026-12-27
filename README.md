@@ -8,7 +8,7 @@ Running spaCy's pre-trained English pipeline for tokenization, named entity reco
 
 ![image](https://github.com/NjoodJ/SpaCy-s-trained-pipelines-EN_CORE_WEB-/assets/93571826/b52e6585-5f3f-4c6b-817c-9dd7454bc4af)
 
-The en_core_web model is a pre-trained English language model provided by spaCy. It is designed to be a compact and efficient model while still delivering reasonably accurate results for common natural language processing (NLP) tasks. The model incorporates several linguistic features, including tokenization, part-of-speech tagging, dependency parsing, named entity recognition, and lemmatization. It also includes pre-trained word vectors that capture semantic relationships between words. While the en_core_web model may not offer the same level of comprehensiveness as larger models, it is suitable for a wide range of NLP applications in English and serves as a practical choice for basic linguistic analysis and entity recognition tasks.
+The en_core_web model is a pre-trained English language model provided by spaCy. It is designed to be a compact and efficient model while still delivering reasonably accurate results for common natural language processing (NLP) tasks. The model incorporates several linguistic features, including tokenization, part-of-speech tagging, dependency parsing, named entity recognition, and lemmatization. The medium and large versions also include pre-trained word vectors that capture semantic relationships between words; the small version does not. While the en_core_web model may not offer the same level of comprehensiveness as larger models, it is suitable for a wide range of NLP applications in English and serves as a practical choice for basic linguistic analysis and entity recognition tasks.
 
 ## Model sizes  
 
